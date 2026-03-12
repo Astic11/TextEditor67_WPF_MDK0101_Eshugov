@@ -1,0 +1,195 @@
+﻿<Window x:Class="TextEditorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TextEditor67" 
+        Height="550" 
+        Width="800"
+        WindowStartupLocation="CenterScreen"
+        MinHeight="400" 
+        MinWidth="600">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок с именем файла -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="TextEdit - " 
+                       FontSize="14" 
+                       VerticalAlignment="Center"/>
+            <TextBlock x:Name="FileNameTextBlock" 
+                       Text="новый документ.txt" 
+                       FontSize="14" 
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Панель форматирования -->
+        <Border Grid.Row="1" 
+                Background="#F0F0F0" 
+                Padding="10" 
+                CornerRadius="5" 
+                Margin="0,0,0,10">
+
+            <StackPanel Orientation="Horizontal">
+                <!-- Выбор шрифта -->
+                <TextBlock Text="Шрифт:" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,5,0"/>
+                <ComboBox x:Name="FontFamilyComboBox" 
+                          Width="150" 
+                          Height="30"
+                          Margin="0,0,15,0"
+                          SelectionChanged="FontFamilyComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Arial" IsSelected="True"/>
+                    <ComboBoxItem Content="Times New Roman"/>
+                    <ComboBoxItem Content="Courier New"/>
+                    <ComboBoxItem Content="Verdana"/>
+                    <ComboBoxItem Content="Comic Sans MS"/>
+                    <ComboBoxItem Content="Segoe UI"/>
+                </ComboBox>
+
+                <!-- Выбор размера -->
+                <TextBlock Text="Размер:" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,5,0"/>
+                <ComboBox x:Name="FontSizeComboBox" 
+                          Width="80" 
+                          Height="30"
+                          Margin="0,0,15,0"
+                          SelectionChanged="FontSizeComboBox_SelectionChanged">
+                    <ComboBoxItem Content="8"/>
+                    <ComboBoxItem Content="10"/>
+                    <ComboBoxItem Content="12"/>
+                    <ComboBoxItem Content="14"/>
+                    <ComboBoxItem Content="16" IsSelected="True"/>
+                    <ComboBoxItem Content="18"/>
+                    <ComboBoxItem Content="20"/>
+                    <ComboBoxItem Content="24"/>
+                    <ComboBoxItem Content="30"/>
+                    <ComboBoxItem Content="36"/>
+                </ComboBox>
+
+                <!-- Кнопки форматирования -->
+                <Button x:Name="BoldButton" 
+                        Content="B" 
+                        FontWeight="Bold"
+                        Width="35" 
+                        Height="30"
+                        Margin="0,0,5,0"
+                        Background="White"
+                        Click="BoldButton_Click"/>
+
+                <Button x:Name="ItalicButton" 
+                        Content="I" 
+                        FontStyle="Italic"
+                        Width="35" 
+                        Height="30"
+                        Margin="0,0,5,0"
+                        Background="White"
+                        Click="ItalicButton_Click"/>
+
+                <Button x:Name="UnderlineButton" 
+        Content="U" 
+        Width="35" 
+        Height="30"
+        Margin="0,0,15,0"
+        Background="White"
+        Click="UnderlineButton_Click">
+                    <Button.ContentTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="U" TextDecorations="Underline"/>
+                        </DataTemplate>
+                    </Button.ContentTemplate>
+                </Button>
+
+                <!-- Цвет текста -->
+                <TextBlock Text="Цвет:" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,5,0"/>
+                <ComboBox x:Name="ColorComboBox" 
+                          Width="100" 
+                          Height="30"
+                          SelectionChanged="ColorComboBox_SelectionChanged">
+                    <ComboBoxItem Content="Черный" Tag="Black" IsSelected="True"/>
+                    <ComboBoxItem Content="Красный" Tag="Red"/>
+                    <ComboBoxItem Content="Синий" Tag="Blue"/>
+                    <ComboBoxItem Content="Зеленый" Tag="Green"/>
+                    <ComboBoxItem Content="Фиолетовый" Tag="Purple"/>
+                    <ComboBoxItem Content="Оранжевый" Tag="Orange"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Область ввода текста -->
+        <TextBox x:Name="MainTextBox" 
+                 Grid.Row="2" 
+                 AcceptsReturn="True" 
+                 TextWrapping="Wrap"
+                 FontSize="16"
+                 FontFamily="Arial"
+                 VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto"
+                 Padding="10"
+                 SpellCheck.IsEnabled="True"
+                 BorderBrush="#CCCCCC"
+                 BorderThickness="1"
+                 TextChanged="MainTextBox_TextChanged"/>
+
+        <!-- Статус бар -->
+        <Border Grid.Row="3" 
+                Background="#F0F0F0" 
+                Padding="5" 
+                CornerRadius="0,0,5,5"
+                Margin="0,5,0,0">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Статистика -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock x:Name="CharsCountText" 
+                               Text="Символов: 0" 
+                               Margin="0,0,15,0"
+                               VerticalAlignment="Center"/>
+                    <TextBlock x:Name="WordsCountText" 
+                               Text="Слов: 0" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Кнопки управления файлами -->
+                <Button Grid.Column="1" 
+                        x:Name="OpenButton"
+                        Content="📂 Открыть" 
+                        Width="80" 
+                        Height="30"
+                        Margin="0,0,5,0"
+                        Click="OpenButton_Click"/>
+
+                <Button Grid.Column="2" 
+                        x:Name="SaveButton"
+                        Content="💾 Сохранить" 
+                        Width="80" 
+                        Height="30"
+                        Margin="0,0,5,0"
+                        Click="SaveButton_Click"/>
+
+                <Button Grid.Column="3" 
+                        x:Name="ClearButton"
+                        Content="🗑️ Очистить" 
+                        Width="80" 
+                        Height="30"
+                        Click="ClearButton_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
